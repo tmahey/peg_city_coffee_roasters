@@ -1,12 +1,28 @@
-<div style="border: 1px solid #ddd; padding: 16px; margin-bottom: 16px;">
+<div class="product-card">
+  <% if product.image.attached? %>
+    <div style="margin-bottom: 10px;">
+      <%= image_tag product.thumbnail_variant, alt: product.title, style: "max-height: 180px; border-radius: 6px;" %>
+    </div>
+  <% end %>
+
   <div style="display: flex; justify-content: space-between; align-items: center;">
     <small><%= product.category.name %></small>
     <% if product.on_sale? %>
       <span style="background: #c00; color: white; font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 4px;">ON SALE</span>
     <% end %>
   </div>
+
   <h3><%= link_to product.title, product_path(product) %></h3>
   <p><%= truncate(product.description, length: 100) %></p>
+
+  <% if product.tags.any? %>
+    <p>
+      <% product.tags.each do |tag| %>
+        <span style="background: #eee; padding: 2px 8px; border-radius: 12px; font-size: 12px; margin-right: 4px;"><%= tag.name %></span>
+      <% end %>
+    </p>
+  <% end %>
+
   <p>
     <% if product.on_sale? && product.sale_price.present? %>
       <span style="color: #888; text-decoration: line-through;"><%= number_to_currency(product.price) %></span>
@@ -15,5 +31,6 @@
       <strong><%= number_to_currency(product.price) %></strong>
     <% end %>
   </p>
-  <%= button_to "Add to Cart", add_to_cart_path(product_id: product.id), method: :post %>
+
+  <%= button_to "Add to Cart", add_to_cart_path(product_id: product.id), method: :post, class: "btn-roast" %>
 </div>

@@ -9,6 +9,9 @@ class Order < ApplicationRecord
 
   validates :status, presence: true, inclusion: { in: STATUSES }
   validates :subtotal, presence: true, numericality: { greater_than_or_equal_to: 0 }
+  validates :gst_rate, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
+  validates :pst_rate, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
+  validates :hst_rate, numericality: { greater_than_or_equal_to: 0 }, allow_nil: true
   validates :gst_amount, presence: true, numericality: { greater_than_or_equal_to: 0 }
   validates :pst_amount, presence: true, numericality: { greater_than_or_equal_to: 0 }
   validates :hst_amount, presence: true, numericality: { greater_than_or_equal_to: 0 }

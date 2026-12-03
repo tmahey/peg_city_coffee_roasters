@@ -1,11 +1,29 @@
-<p><%= link_to "Back to Products", root_path %></p>
+<% if @product.image.attached? %>
+  <div style="margin-bottom: 16px;">
+    <%= image_tag @product.large_variant, alt: @product.title, style: "max-width: 450px; border-radius: 8px;" %>
+  </div>
+<% end %>
+
 <h1><%= @product.title %></h1>
-<p><strong>Category:</strong> <%= @product.category.name %></p>
+<p><strong>Category:</strong> <%= link_to @product.category.name, category_path(@product.category) %></p>
 <p><%= @product.description %></p>
-<p><strong>Price:</strong> <%= number_to_currency(@product.price) %></p>
+
+<% if @product.tags.any? %>
+  <p><strong>Tags:</strong> <%= @product.tags.map(&:name).join(", ") %></p>
+<% end %>
+
+<p>
+  <strong>Price:</strong>
+  <% if @product.on_sale? && @product.sale_price.present? %>
+    <span style="color: #888; text-decoration: line-through;"><%= number_to_currency(@product.price) %></span>
+    <strong style="color: #c00;"><%= number_to_currency(@product.sale_price) %></strong>
+  <% else %>
+    <strong><%= number_to_currency(@product.price) %></strong>
+  <% end %>
+</p>
 <p><strong>In Stock:</strong> <%= @product.stock_quantity %></p>
 
 <%= form_with url: add_to_cart_path(product_id: @product.id), method: :post, local: true do |f| %>
   <%= f.number_field :quantity, value: 1, min: 1 %>
-  <%= f.submit "Add to Cart" %>
+  <%= f.submit "Add to Cart", class: "btn-roast" %>
 <% end %>

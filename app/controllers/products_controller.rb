@@ -1,6 +1,6 @@
 class ProductsController < ApplicationController
   def index
-    @products = Product.includes(:category).order(created_at: :desc)
+    @products = Product.includes(:category, :tags, image_attachment: :blob).order(created_at: :desc)
     @products = @products.search_by_keyword(params[:keyword]) if params[:keyword].present?
     @products = @products.where(category_id: params[:category_id]) if params[:category_id].present?
 
@@ -14,6 +14,11 @@ class ProductsController < ApplicationController
   end
 
   def show
-    @product = Product.includes(:category).find(params[:id])
+    @product = Product.includes(:category, :tags).find(params[:id])
+    @breadcrumbs = [
+      { name: "Home", path: root_path },
+      { name: @product.category.name, path: category_path(@product.category) },
+      { name: @product.title, path: nil }
+    ]
   end
 end
