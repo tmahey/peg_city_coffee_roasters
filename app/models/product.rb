@@ -1,7 +1,10 @@
 class Product < ApplicationRecord
   belongs_to :category
+  has_many :product_tags, dependent: :destroy
+  has_many :tags, through: :product_tags
   has_many :order_items, dependent: :restrict_with_error
   has_many :orders, through: :order_items
+  has_one_attached :image
 
   validates :title, presence: true
   validates :description, presence: true
@@ -23,11 +26,19 @@ class Product < ApplicationRecord
     on_sale && sale_price.present? ? sale_price : price
   end
 
+  def thumbnail_variant
+    image.variant(resize_to_limit: [ 300, 300 ])
+  end
+
+  def large_variant
+    image.variant(resize_to_limit: [ 800, 800 ])
+  end
+
   def self.ransackable_attributes(_auth_object = nil)
     %w[category_id created_at description id on_sale price sale_price stock_quantity title updated_at]
   end
 
   def self.ransackable_associations(_auth_object = nil)
-    %w[category]
+    %w[category product_tags tags]
   end
 end

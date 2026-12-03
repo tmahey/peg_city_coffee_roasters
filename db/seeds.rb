@@ -55,3 +55,7 @@ Page.find_or_initialize_by(slug: "contact").update!(
   title: "Contact Us",
   content: "Visit us at 420 Main Street, Winnipeg, MB or email hello@pegcitycoffee.ca."
 )
+
+[ "Fruity", "Chocolatey", "Nutty", "Floral", "Fair Trade", "Organic", "Whole Bean", "Winnipeg Roast" ].each do |tag_name|
+  Tag.find_or_create_by!(name: tag_name)
+end
