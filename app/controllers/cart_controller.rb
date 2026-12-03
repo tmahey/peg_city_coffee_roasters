@@ -1,6 +1,10 @@
 class CartController < ApplicationController
   def show
     @items = cart_items
+    @breadcrumbs = [
+      { name: "Home", path: root_path },
+      { name: "Shopping Cart", path: nil }
+    ]
   end
 
   def add
@@ -8,7 +12,8 @@ class CartController < ApplicationController
     qty = [ params[:quantity].to_i, 1 ].max
     key = product.id.to_s
     session[:cart][key] = session[:cart].fetch(key, 0).to_i + qty
-    redirect_back fallback_location: root_path, notice: "Added #{product.title} to your cart."
+    flash[:cart_notice] = "Added #{qty} x #{product.title} to your cart."
+    redirect_back fallback_location: root_path
   end
 
   def update
