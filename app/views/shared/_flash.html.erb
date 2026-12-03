@@ -1,3 +1,4 @@
 <% flash.each do |type, message| %>
-  <p style="padding: 10px; background: #eef; border: 1px solid #99c;"><%= message %></p>
+  <% bg = type.to_s == "cart_notice" ? "#d1ecf1" : "#eef" %>
+  <p style="padding: 10px; background: <%= bg %>; border: 1px solid #99c; border-radius: 4px;"><%= message %></p>
 <% end %>
