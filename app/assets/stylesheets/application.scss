@@ -20,6 +20,15 @@ body {
   margin: 0;
 }
 
+a {
+  text-decoration: none;
+  color: $roast-espresso;
+
+  &:hover {
+    color: $roast-crema;
+  }
+}
+
 main {
   padding-top: $base-spacing * 1.5;
   padding-bottom: $base-spacing * 2;
@@ -34,15 +43,6 @@ main {
   h3 {
     margin-top: $base-spacing / 2;
     margin-bottom: $base-spacing / 2;
-
-    a {
-      color: $roast-espresso;
-      text-decoration: none;
-
-      &:hover {
-        color: $roast-crema;
-      }
-    }
   }
 }
 
