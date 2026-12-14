@@ -1,36 +1,43 @@
-<div class="product-card">
-  <% if product.image.attached? %>
-    <div style="margin-bottom: 10px;">
-      <%= image_tag product.thumbnail_variant, alt: product.title, style: "max-height: 180px; border-radius: 6px;" %>
-    </div>
-  <% end %>
-
-  <div style="display: flex; justify-content: space-between; align-items: center;">
-    <small><%= product.category.name %></small>
-    <% if product.on_sale? %>
-      <span style="background: #c00; color: white; font-size: 11px; font-weight: bold; padding: 2px 8px; border-radius: 4px;">ON SALE</span>
-    <% end %>
-  </div>
-
-  <h3><%= link_to product.title, product_path(product) %></h3>
-  <p><%= truncate(product.description, length: 100) %></p>
-
-  <% if product.tags.any? %>
-    <p>
-      <% product.tags.each do |tag| %>
-        <span style="background: #eee; padding: 2px 8px; border-radius: 12px; font-size: 12px; margin-right: 4px;"><%= tag.name %></span>
-      <% end %>
-    </p>
-  <% end %>
-
-  <p>
-    <% if product.on_sale? && product.sale_price.present? %>
-      <span style="color: #888; text-decoration: line-through;"><%= number_to_currency(product.price) %></span>
-      <strong style="color: #c00;"><%= number_to_currency(product.sale_price) %></strong>
+<div class="col-12 col-md-6 col-lg-4 mb-4">
+  <div class="card h-100 product-card">
+    <% if product.image.attached? %>
+      <%= image_tag product.thumbnail_variant, alt: product.title, class: "card-img-top object-fit-cover", style: "height: 200px;" %>
     <% else %>
-      <strong><%= number_to_currency(product.price) %></strong>
+      <div class="bg-light text-muted d-flex align-items-center justify-content-center" style="height: 200px;">
+        <span>Small-Batch Coffee</span>
+      </div>
     <% end %>
-  </p>
 
-  <%= button_to "Add to Cart", add_to_cart_path(product_id: product.id), method: :post, class: "btn-roast" %>
+    <div class="card-body d-flex flex-column">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="badge text-bg-secondary"><%= product.category.name %></span>
+        <% if product.on_sale? %>
+          <span class="badge text-bg-danger">ON SALE</span>
+        <% end %>
+      </div>
+
+      <h2 class="h5 card-title"><%= link_to product.title, product_path(product) %></h2>
+      <p class="card-text text-muted small flex-grow-1"><%= truncate(product.description, length: 95) %></p>
+
+      <% if product.tags.any? %>
+        <div class="mb-2">
+          <% product.tags.each do |tag| %>
+            <span class="badge rounded-pill text-bg-light border text-dark me-1"><%= tag.name %></span>
+          <% end %>
+        </div>
+      <% end %>
+
+      <div class="d-flex justify-content-between align-items-center mt-2 pt-2 border-top">
+        <div>
+          <% if product.on_sale? && product.sale_price.present? %>
+            <span class="text-muted text-decoration-line-through small me-1"><%= number_to_currency(product.price) %></span>
+            <strong class="text-danger fs-5"><%= number_to_currency(product.sale_price) %></strong>
+          <% else %>
+            <strong class="fs-5"><%= number_to_currency(product.price) %></strong>
+          <% end %>
+        </div>
+        <%= button_to "Add to Cart", add_to_cart_path(product_id: product.id), method: :post, class: "btn btn-roast btn-sm" %>
+      </div>
+    </div>
+  </div>
 </div>

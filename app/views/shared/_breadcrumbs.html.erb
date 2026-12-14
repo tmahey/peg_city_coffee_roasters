@@ -1,10 +1,11 @@
-<nav aria-label="breadcrumb" style="margin-bottom: 16px; font-size: 14px;">
-  <% @breadcrumbs.each_with_index do |crumb, idx| %>
-    <% if idx > 0 %> &gt; <% end %>
-    <% if crumb[:path].present? %>
-      <%= link_to crumb[:name], crumb[:path] %>
-    <% else %>
-      <strong><%= crumb[:name] %></strong>
+<nav aria-label="breadcrumb" class="mb-3">
+  <ol class="breadcrumb bg-white px-3 py-2 rounded border">
+    <% @breadcrumbs.each do |crumb| %>
+      <% if crumb[:path].present? %>
+        <li class="breadcrumb-item"><%= link_to crumb[:name], crumb[:path] %></li>
+      <% else %>
+        <li class="breadcrumb-item active" aria-current="page"><%= crumb[:name] %></li>
+      <% end %>
     <% end %>
-  <% end %>
+  </ol>
 </nav>
