@@ -1,27 +1,54 @@
-<h1>Order Invoice</h1>
-<p><strong>Ship To:</strong> <%= @customer.name %> — <%= @customer.address %>, <%= @customer.city %>, <%= @province.code %> <%= @customer.postal_code %></p>
+<div class="card p-4 shadow-sm">
+  <h1 class="h3 mb-3">Order Invoice</h1>
+  <p class="mb-4">
+    <strong>Ship To:</strong> <%= @customer.name %> &mdash;
+    <%= @customer.address %>, <%= @customer.city %>, <%= @province.code %> <%= @customer.postal_code %>
+  </p>
 
-<table border="1" cellpadding="8" cellspacing="0" width="100%">
-  <thead>
-    <tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr>
-  </thead>
-  <tbody>
-    <% @items.each do |item| %>
-      <tr>
-        <td><%= item[:product].title %></td>
-        <td><%= item[:quantity] %></td>
-        <td><%= number_to_currency(item[:product].price) %></td>
-        <td><%= number_to_currency(item[:line_total]) %></td>
-      </tr>
-    <% end %>
-  </tbody>
-</table>
+  <div class="table-responsive mb-4">
+    <table class="table align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Product</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @items.each do |item| %>
+          <tr>
+            <td><%= item[:product].title %></td>
+            <td><%= item[:quantity] %></td>
+            <td><%= number_to_currency(item[:product].effective_price) %></td>
+            <td><%= number_to_currency(item[:line_total]) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
 
-<p>Subtotal: <%= number_to_currency(@subtotal) %></p>
-<p>GST: <%= number_to_currency(@gst_amount) %></p>
-<p>PST: <%= number_to_currency(@pst_amount) %></p>
-<p>HST: <%= number_to_currency(@hst_amount) %></p>
-<h3>Grand Total: <%= number_to_currency(@total_price) %></h3>
+  <div class="row justify-content-end">
+    <div class="col-12 col-md-5">
+      <ul class="list-group mb-3">
+        <li class="list-group-item d-flex justify-content-between">
+          <span>Subtotal</span><strong><%= number_to_currency(@subtotal) %></strong>
+        </li>
+        <li class="list-group-item d-flex justify-content-between">
+          <span>GST</span><span><%= number_to_currency(@gst_amount) %></span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between">
+          <span>PST</span><span><%= number_to_currency(@pst_amount) %></span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between">
+          <span>HST</span><span><%= number_to_currency(@hst_amount) %></span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between bg-light fs-5">
+          <strong>Grand Total</strong><strong><%= number_to_currency(@total_price) %></strong>
+        </li>
+      </ul>
 
-<%= button_to "Place Order", place_order_checkout_path, method: :post %>
-
+      <%= button_to "Place Order", place_order_checkout_path, method: :post, class: "btn btn-roast w-100 btn-lg" %>
+    </div>
+  </div>
+</div>
