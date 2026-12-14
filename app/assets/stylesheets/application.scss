@@ -8,41 +8,41 @@ $card-radius: 8px;
 // Inheritance
 %card-surface {
   background-color: #ffffff;
-  border: 1px solid #dddddd;
+  border: 1px solid #e3dcd2;
   border-radius: $card-radius;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 body {
   background-color: $roast-cream;
   color: $roast-espresso;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  margin: 0;
 }
 
 a {
   text-decoration: none;
-  color: $roast-espresso;
 
   &:hover {
-    color: $roast-crema;
+    text-decoration: none;
   }
 }
 
-main {
-  padding-top: $base-spacing * 1.5;
-  padding-bottom: $base-spacing * 2;
+.bg-roast {
+  background-color: $roast-espresso !important;
 }
 
-// Nesting & Operators
-.product-card {
-  @extend %card-surface;
-  padding: $base-spacing;
-  margin-bottom: $base-spacing;
+.text-crema {
+  color: $roast-crema !important;
+}
 
-  h3 {
-    margin-top: $base-spacing / 2;
-    margin-bottom: $base-spacing / 2;
+.btn-crema {
+  background-color: $roast-crema;
+  color: #ffffff;
+  border: none;
+
+  &:hover {
+    background-color: darken($roast-crema, 8%);
+    color: #ffffff;
   }
 }
 
@@ -50,11 +50,52 @@ main {
   background-color: $roast-espresso;
   color: #ffffff;
   border: none;
-  padding: 8px 14px;
-  border-radius: 4px;
-  cursor: pointer;
+  padding: ($base-spacing / 2) ($base-spacing * 0.9);
+  border-radius: $card-radius / 2;
 
   &:hover {
     background-color: darken($roast-espresso, 8%);
+    color: #ffffff;
+  }
+}
+
+// Nesting & Inheritance
+.product-card {
+  @extend %card-surface;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  }
+
+  .card-title a {
+    color: $roast-espresso;
+
+    &:hover {
+      color: $roast-crema;
+    }
+  }
+}
+
+// Clean Kaminari pagination styling
+.pagination {
+  gap: 6px;
+
+  span {
+    padding: 6px 12px;
+    border: 1px solid #d6cdc2;
+    border-radius: 6px;
+    background-color: #ffffff;
+
+    &.current {
+      background-color: $roast-espresso;
+      color: #ffffff;
+      border-color: $roast-espresso;
+    }
+
+    a {
+      color: $roast-espresso;
+    }
   }
 }
